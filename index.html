@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ganesha G S, AI Automation Engineer</title>
+<meta name="description" content="Ganesha G S, AI Automation Engineer. AI agents and workflow automation, with live demos.">
+<meta property="og:title" content="Ganesha G S, AI Automation Engineer">
+<meta property="og:description" content="Four automation projects you can try in the browser.">
+<meta property="og:url" content="https://gs-ganesh.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff6a45'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%231d0f09' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* One particle swarm reshapes for each project. The demos move it too. Motion can be paused at the bottom of the page. */
+:root{--bg:#171310;--fg:#f7f2e9;--hot:#ff6a45;--soft:color-mix(in srgb,var(--fg) 78%,var(--bg));--pane:color-mix(in srgb,var(--fg) 10%,var(--bg));--edge:color-mix(in srgb,var(--fg) 32%,var(--bg))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:5px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+#swarm{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+header{position:fixed;inset:0 0 auto;z-index:5;height:60px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,4vw,56px);align-items:center;padding-inline:max(4vw,16px);background:var(--bg);font-weight:650}
+header a{text-decoration:none}
+.wire{position:relative;display:flex;justify-content:space-between;align-items:center;height:44px}
+.wire::before,.wire i{content:"";position:absolute;left:0;top:21px;height:2px;width:100%;background:var(--edge)}
+.wire i{background:var(--hot);width:100%;transform-origin:0 50%;transform:scaleX(var(--run,0))}
+.wire a{position:relative;width:26px;height:44px;display:grid;place-items:center}
+.wire a::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--edge);transition:transform .3s,background .3s,border-color .3s}
+.wire a.done::before{background:var(--hot);border-color:var(--hot)}
+.wire a.on::before{transform:scale(1.5);background:var(--fg);border-color:var(--hot)}
+.wire span{position:absolute;top:33px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;opacity:0;transition:opacity .25s;background:var(--bg);padding:0 6px}
+.wire a.on span,.wire a:hover span,.wire a:focus-visible span{opacity:1}
+.wire a:hover span{z-index:2}
+.wire a:first-of-type span{left:0;transform:none}
+.wire a:last-of-type span{left:auto;right:0;transform:none}
+
+section{position:relative;z-index:1;min-height:100svh;display:grid;align-items:center;padding:92px max(5vw,16px) 56px}
+.body{width:min(560px,44vw)}
+.r .body{justify-self:end}
+#start .body{width:min(660px,52vw)}
+h1,h2{font-stretch:118%;font-weight:750;letter-spacing:-.022em;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(44px,6.6vw,96px);white-space:nowrap}
+h2{font-size:clamp(34px,3.9vw,54px)}
+.w{display:inline-block;white-space:pre}
+.go .w{animation:token .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes token{from{opacity:0;transform:translateY(.25em) scaleX(.55);filter:blur(9px)}}
+.role{font-size:clamp(21px,2.2vw,30px);font-weight:650;margin-top:10px;color:var(--hot)}
+.index{margin-top:30px;border-bottom:1px solid var(--edge)}
+.index a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2px 18px;padding:13px 0;border-top:1px solid var(--edge);text-decoration:none;transition:padding .25s,color .25s}
+.index a:hover{padding-left:12px;color:var(--hot)}
+.index span{color:var(--soft)}
+.lead{font-size:19px;line-height:1.45;margin-top:18px;max-width:33em}
+.tools{margin-top:16px;color:var(--soft);font-size:16px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:20px}
+
+.pane{background:var(--pane);border-radius:18px;padding:18px 20px;margin-top:22px}
+.pane h3{font-size:17px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--edge);background:none;cursor:pointer;font-size:16px;text-align:left;transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--hot)}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+.small{font-size:14px;color:var(--soft)}
+
+.out{margin-top:14px;min-height:104px}
+.out b{color:var(--hot);font-size:18px}
+.out p+p{margin-top:6px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 0 6px 10px;border-top:1px solid var(--edge);font-weight:500}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{border:0;color:var(--soft);font-size:15px}
+td.bad{color:var(--hot);font-weight:700}
+label.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-top:10px;font-weight:600}
+label.ctl output{font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--hot);cursor:pointer}
+label.sw{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
+label.sw input{width:22px;height:22px;accent-color:var(--hot);margin:0}
+
+.jobs{margin-top:22px;display:grid}
+.jobs li{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--edge)}
+.jobs b{display:block}
+.jobs span{color:var(--soft)}
+#end h2{font-size:clamp(40px,5.4vw,76px)}
+.mail{font-size:clamp(19px,2vw,26px);font-weight:700}
+#still{background:none;border:0;text-decoration:underline;text-underline-offset:5px;cursor:pointer;min-height:44px;padding:0}
+
+@media(max-width:1000px) and (min-width:641px){
+ section{padding-inline:28px}
+ .body{width:54vw}
+ #start .body{width:60vw}
+ .r .body{justify-self:end}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ header{grid-template-columns:auto minmax(0,1fr);height:54px}
+ header>a:last-child{display:none}
+ header>a:first-child{font-size:16px}
+ .wire a{width:20px}
+ .wire span{display:none}
+ section{padding:44svh 18px 40px;align-items:start}
+ #start{padding-top:38svh}
+ .body,#start .body,.r .body{width:100%}
+ h1{font-size:46px}
+ .index a{grid-template-columns:minmax(0,1fr)}
+ .chip{font-size:15px;padding-inline:13px}
+ .lead{font-size:17px;margin-top:12px}
+ .jobs li{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="swarm" aria-hidden="true"></canvas>
+<header><a href="#start">Ganesha G S</a>
+ <nav class="wire" id="wire" aria-label="Sections"><i></i></nav>
+ <a href="https://github.com/GS-Ganesh">GitHub</a></header>
+
+<main>
+<section id="start" data-name="Start"><div class="body">
+ <h1>Ganesha G S</h1>
+ <p class="role">AI Automation Engineer</p>
+ <p class="lead">I build AI agents and automations that take over repetitive business work, with a person in control of the risky parts.</p>
+ <div class="row"><a class="btn" href="Ganesha-G-S-CV.pdf" download>Download CV</a><a href="https://linkedin.com/in/ganesha-g-s-28b50337a">LinkedIn</a><a href="https://github.com/GS-Ganesh">GitHub</a></div>
+ <ul class="index">
+  <li><a href="#guest"><b>Guest Service Agent</b><span>AI replies for rental guests</span></a></li>
+  <li><a href="#report"><b>Amazon Ads Reporting</b><span>Weekly and monthly reports per brand</span></a></li>
+  <li><a href="#ppc"><b>Amazon PPC Monitor</b><span>Daily budget and campaign checks</span></a></li>
+  <li><a href="#ship"><b>Shipment Tracker</b><span>Finds units that never arrived</span></a></li>
+ </ul></div></section>
+
+<section id="guest" class="r" data-name="Guest agent"><div class="body">
+ <h2>Guest Service Agent</h2>
+ <p class="lead">Sorts messages from rental guests, drafts replies and stops at anything risky. A person sends every reply.</p>
+ <div class="pane"><h3>Try a guest message</h3><div class="chips" id="msgs"></div><div class="out" id="gout" aria-live="polite"></div></div>
+ <div class="row"><a class="btn" href="https://github.com/GS-Ganesh/guest-service-agent">See the repo</a><span class="tools" style="margin:0">Claude, Make.com, Google Sheets, Trello</span></div>
+</div></section>
+
+<section id="report" data-name="Reporting"><div class="body">
+ <h2>Amazon Ads Reporting</h2>
+ <p class="lead">Weekly and monthly numbers for every brand, built automatically and checked against Seller Central.</p>
+ <div class="pane"><label class="sw"><input type="checkbox" id="wrong">Map one product to the wrong brand</label>
+  <table><thead><tr><th>Sales</th><th>Automated</th><th>Expected</th><th>Check</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="small" id="rsay" style="margin-top:10px" aria-live="polite"></p></div>
+ <div class="row"><a class="btn" href="https://github.com/GS-Ganesh/amazon-ads-reporting-automation">See the repo</a><span class="tools" style="margin:0">SP-API, Make.com, Apps Script, Python</span></div>
+</div></section>
+
+<section id="ppc" class="r" data-name="Ad budgets"><div class="body">
+ <h2>Amazon PPC Monitor</h2>
+ <p class="lead">Every day it checks spend, pace and campaigns that went dark. It reports, and people decide.</p>
+ <div class="pane"><label class="ctl">Spent by day 16 of 31<output id="pv"></output><input type="range" id="spend" min="60" max="1200" step="10" value="700"></label>
+  <p class="small">Monthly limit: $900</p><div class="out" id="pout" style="min-height:84px" aria-live="polite"></div></div>
+ <div class="row"><a class="btn" href="https://github.com/GS-Ganesh/amazon-ppc-monitoring-agent">See the repo</a><span class="tools" style="margin:0">Python, pandas, Amazon Ads data</span></div>
+</div></section>
+
+<section id="ship" data-name="Shipments"><div class="body">
+ <h2>Shipment Discrepancy Tracker</h2>
+ <p class="lead">A daily sync that compares units sent with units received, so the team opens only the rows that need a claim.</p>
+ <div class="pane"><label class="ctl">Received, out of 64 sent<output id="sv"></output><input type="range" id="recv" min="0" max="64" value="55"></label>
+  <label class="sw"><input type="checkbox" id="closed" checked>Shipment is closed</label>
+  <div class="out" id="sout" style="min-height:84px" aria-live="polite"></div></div>
+ <div class="row"><a class="btn" href="https://github.com/GS-Ganesh/shipment-discrepancy-tracker">See the repo</a><span class="tools" style="margin:0">Make.com, REST API, Google Sheets</span></div>
+</div></section>
+
+<section id="path" class="r" data-name="Experience"><div class="body">
+ <h2>Experience</h2>
+ <ol class="jobs">
+  <li><span>2026</span><div><b>AI Automation Associate</b><span>Agents and reporting for e-commerce and hospitality teams</span></div></li>
+  <li><span>2025 to 2026</span><div><b>AI Automation Engineer, Altrio</b><span>AI document processing for commercial real estate</span></div></li>
+  <li><span>2024 to now</span><div><b>Independent automation work</b><span>n8n, Make.com, WhatsApp and LLM workflows</span></div></li>
+  <li><span>2023 to 2024</span><div><b>Technical Assistant, ISRO LEOS</b><span>Testing support for space-grade systems</span></div></li>
+  <li><span>2020 to 2023</span><div><b>PCB production, INCAP</b><span>Planning and quality on the production line</span></div></li>
+  <li><span>2015 to 2019</span><div><b>Bachelor of Engineering</b><span>Sri Siddhartha Institute of Technology, Tumkur</span></div></li>
+ </ol>
+ <p class="tools">Works with Claude Code, MCP, OpenAI, Gemini, n8n, Make.com, Python, JavaScript, Apps Script, SQL and Supabase.</p>
+</div></section>
+
+<section id="end" data-name="Contact"><div class="body">
+ <h2>Get in touch</h2>
+ <p class="lead">Email is the fastest way to reach me.</p>
+ <div class="row"><a class="mail" href="mailto:gsganesh0506@gmail.com">gsganesh0506@gmail.com</a></div>
+ <div class="row"><a class="btn" href="Ganesha-G-S-CV.pdf" download>Download CV</a><a href="https://linkedin.com/in/ganesha-g-s-28b50337a">LinkedIn</a><a href="https://github.com/GS-Ganesh">GitHub</a><button id="still" type="button">Pause motion</button></div>
+</div></section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id), root=document.documentElement, secs=[...document.querySelectorAll('section')];
+const LOOK=[['#171310','#f7f2e9','#ff6a45'],['#0c3f40','#eefaf5','#ffc94d'],['#23307d','#eef1ff','#ff9d7a'],['#5c1433','#fff0f1','#ffb04f'],['#1f4d1f','#f2fbe9','#ffd84d'],['#4a2a0b','#fff4e2','#f5b843'],['#ff6a45','#1d0f09','#1d0f09']].map(l=>l.map(h=>[1,3,5].map(k=>parseInt(h.substr(k,2),16))));
+let still=matchMedia('(prefers-reduced-motion:reduce)').matches, seed=1;
+const R=()=>{let t=seed+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}, J=a=>(R()-.5)*a, TAU=6.28318;
+const small=innerWidth<641, N=small?5200:13000;
+const P=new Float32Array(N*3), V=new Float32Array(N*3), T=new Float32Array(N*3), H=new Float32Array(N), K=new Float32Array(N);
+for(let i=0;i<N;i++){P[i*3]=J(6);P[i*3+1]=J(5);P[i*3+2]=J(3);K[i]=.018+R()*.04}
+
+/* Each shape returns [x,y,z,accent] for one particle. The seed restarts, so a slider moves particles instead of shuffling them. */
+const sph=r=>{const u=R()*2-1,a=R()*TAU,s=Math.sqrt(1-u*u);return[r*s*Math.cos(a),r*u,r*s*Math.sin(a)]};
+const line=(a,b,j)=>{const t=R();return a.map((v,k)=>v+(b[k]-v)*t+J(j))};
+const SAT=[[-.95,.5,.1],[-.82,-.48,.35],[-.1,-.95,-.2],[.78,-.6,.25],[1,.22,-.2],[.35,.92,.2],[-.35,.8,-.5]];
+const flow=[];
+const shapes={
+ net(){const c=R(),s=SAT[Math.floor(R()*7)];if(c<.36)return[...sph(.34+J(.02)),0];if(c<.62){const p=sph(.13);return[s[0]+p[0],s[1]+p[1],s[2]+p[2],s===SAT[4]?1:0]}return[...line([0,0,0],s,.025),R()<.3?1:0,s]},
+ chat(st){const top=R()<.5,w=top?.78:.66,h=top?.34:.3,ox=top?-.16:.26,oy=top?.42:-.4,c=R(),z=J(.1),a=top?0:st;let x,y;
+  if(c<.45){const q=R()*(2*w+2*h);if(q<2*w){x=q-w;y=R()<.5?h:-h}else{y=q-2*w-h;x=R()<.5?w:-w}const r=.16,ax=Math.abs(x),ay=Math.abs(y);if(ax>w-r&&ay>h-r){const t=R()*TAU/4;x=Math.sign(x)*(w-r+r*Math.cos(t));y=Math.sign(y)*(h-r+r*Math.sin(t))}}
+  else if(c<.56){const t=R();x=(top?-1:1)*(w-.22-t*.06+J(.2)*(1-t));y=-h-t*.2}
+  else{const l=Math.floor(R()*3);x=-w+.16+R()*(2*w-.32)*[1,.86,.55][l];y=.15-l*.15+J(.035)}
+  return[ox+x,oy+y,z,a]},
+ bars(v,bad){const k=Math.floor(R()*3),c=R();if(c<.14)return[J(2.1),-.82,J(.9),0];const h=Math.max(.05,v[k]/6200*1.65),w=.23,f=R();let x=J(2*w),y=R()*h,z=J(2*w);if(f<.3)y=h;else if(f<.65)x=Math.sign(x)*w;else z=Math.sign(z)*w;return[(k-1)*.68+x,-.82+y,z,bad&&k<2?1:0]},
+ gauge(v){const A=t=>Math.PI*(1.18-1.36*t),c=R();if(c<.66){const t=R(),a=A(t),r=.82+J(.2);return[r*Math.cos(a),r*Math.sin(a)-.2,J(.16),t<=v?1:0]}if(c<.76){const a=A(.75),r=.66+R()*.44;return[r*Math.cos(a)+J(.02),r*Math.sin(a)-.2+J(.02),J(.2),0]}if(c<.9){const a=A(v),r=R()*.68,w=(1-r/.75)*.07;return[r*Math.cos(a)+J(w),r*Math.sin(a)-.2+J(w),.1+J(.05),0]}const p=sph(.1);return[p[0],p[1]-.2,p[2]+.08,0]},
+ crate(got,closed){const n=Math.floor(R()*64),s=.19,g=.4,x=n%4,y=Math.floor(n/16),z=Math.floor(n/4)%4,e=[R()<.5?-s/1.25:s/1.25,R()<.5?-s/1.25:s/1.25,R()<.5?-s/1.25:s/1.25];e[Math.floor(R()*3)]=J(s*1.6);const miss=n>=got,far=miss&&closed?1.32:1;return[((x-1.5)*g+e[0])*far,((y-1.5)*g+e[1])*far+(miss&&closed?.12:0),((z-1.5)*g+e[2])*far,miss?1:0]},
+ board(){const c=R();if(c<.42){const f=R()<.75;return[J(.96),J(.96),f?.1:J(.2),0]}if(c<.62){const k=Math.floor(R()*7),side=Math.floor(R()*4),a=-.42+k*.14+J(.06),b=.5+R()*.16;return side==0?[a,b,J(.03),1]:side==1?[a,-b,J(.03),1]:side==2?[b,a,J(.03),1]:[-b,a,J(.03),1]}
+  const k=Math.floor(R()*7),side=Math.floor(R()*4),o=-.42+k*.14,e=.14+Math.abs(k-3)*.07,t=R(),d=(k<3?-1:k>3?1:0)*e;let a,b;if(t<.35){a=o;b=.66+t/.35*.1}else if(t<.7){const u=(t-.35)/.35;a=o+d*u;b=.76+e*u}else{a=o+d+(t>.9?J(.05):0);b=.76+e+(Math.min(t,.9)-.7)/.2*.14+(t>.9?J(.05):0)}return side==0?[a,b,0,0]:side==1?[a,-b,0,0]:side==2?[b,a,0,0]:[-b,a,0,0]},
+ tick(){if(R()<.5){const a=R()*TAU,r=.95+J(.1);return[r*Math.cos(a),r*Math.sin(a),J(.14),0]}const p=R()<.34?line([-.46,-.02,0],[-.12,-.36,0],.13):line([-.12,-.36,0],[.5,.38,0],.13);return[p[0],p[1],J(.2),1]}
+};
+const S={msg:1,wrong:false,spend:700,recv:55,closed:true};
+const RIGHT=[2870.5,3726,300], WRONG=[6176.5,420,300], WANT=[2870.5,3741.1,300];
+const plan=[()=>shapes.net(),()=>shapes.chat(S.msg===1?1:0),()=>shapes.bars(S.wrong?WRONG:RIGHT,S.wrong),()=>shapes.gauge(S.spend/1200),()=>shapes.crate(S.recv,S.closed),()=>shapes.board(),()=>shapes.tick()];
+const FIT=[1,.94,.86,.92,.7,.74,.95];
+const TILT=[[.15,0,1],[-.05,-.28,.22],[.32,-.5,.2],[-.1,-.25,.18],[.5,.7,.3],[-.62,.12,.22],[0,-.2,.25]];
+let now=-1;
+const form=(i,kick=.05)=>{seed=4242;flow.length=0;for(let n=0;n<N;n++){const p=plan[i]();const z=FIT[i];T[n*3]=p[0]*z;T[n*3+1]=p[1]*z;T[n*3+2]=p[2]*z;H[n]=p[3];if(p[4])flow.push([n,p[4],R()]);if(kick&&!still){const a=Math.random()*TAU;V[n*3]+=Math.cos(a)*kick*Math.random();V[n*3+1]+=Math.sin(a)*kick*Math.random();V[n*3+2]+=(Math.random()-.5)*kick*2}}wake()};
+
+/* Drawing */
+const cv=$('swarm'), gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
+let U={},pb,hb,W=1,Hh=1,raf=0,t0=performance.now(),ry=0,rx=0,ox=0,oy=0,sc=.7,heat=0;
+const mouse=[9,9];
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,`attribute vec3 p;attribute float h;uniform vec2 r,o,m;uniform float s,a,d;varying float vh,vz;
+ void main(){vec3 q=p;float c=cos(r.y),n=sin(r.y);q=vec3(q.x*c+q.z*n,q.y,-q.x*n+q.z*c);c=cos(r.x);n=sin(r.x);q=vec3(q.x,q.y*c-q.z*n,q.y*n+q.z*c);
+ float k=2.8/(2.8-q.z);vec2 x=q.xy*s*k;x.x/=a;x+=o;vec2 w=(x-m)*vec2(a,1.);float l=length(w);x+=normalize(w+1e-5)*.09*exp(-l*l*26.)/vec2(a,1.);
+ gl_Position=vec4(x,0.,1.);gl_PointSize=d*(1.75+h*.85)*k*k;vh=h;vz=k;}`));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec3 f,g;uniform float z;varying float vh,vz;void main(){float l=length(gl_PointCoord-.5);if(l>.5)discard;gl_FragColor=vec4(mix(f,g,vh),smoothstep(.5,.25,l)*clamp(vz*vz*.8,.3,1.)*z);}`));
+ gl.linkProgram(pr);gl.useProgram(pr);for(const n of['r','o','m','s','a','d','f','g','z'])U[n]=gl.getUniformLocation(pr,n);
+ pb=gl.createBuffer();hb=gl.createBuffer();for(const[b,n,c]of[[pb,'p',3],[hb,'h',1]]){const l=gl.getAttribLocation(pr,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,0,0)}
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)}
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;cv.width=W*d;cv.height=Hh*d;gl&&gl.viewport(0,0,cv.width,cv.height);wake()};
+
+/* Scroll decides the colour, the shape and the progress wire */
+const mix=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t), css=c=>`rgb(${c.map(Math.round).join(' ')})`;
+let col=LOOK[0],fade=1,key='';
+const wire=$('wire');wire.insertAdjacentHTML('beforeend',secs.map(s=>`<a href="#${s.id}" aria-label="${s.dataset.name}"><span>${s.dataset.name}</span></a>`).join(''));
+const links=[...wire.querySelectorAll('a')];
+const scan=()=>{const mid=Hh*.5,rs=secs.map(s=>s.getBoundingClientRect());let i=0;rs.forEach((r,k)=>{if(r.top<=mid)i=k});
+ const edge=rs[i+1]?rs[i+1].top-mid:1e9,prev=mid-rs[i].top,b=Hh*.22;let c=LOOK[i];
+ if(edge<b&&i<6)c=LOOK[i].map((v,k)=>mix(v,LOOK[i+1][k],(1-edge/b)/2));else if(prev<b&&i>0)c=LOOK[i].map((v,k)=>mix(LOOK[i-1][k],v,.5+prev/b/2));
+ col=c;const k=css(c[0]);if(k!==key){key=k;root.style.setProperty('--bg',k)}
+ root.style.setProperty('--fg',css(LOOK[i][1]));root.style.setProperty('--hot',css(LOOK[i][2]));
+ const span=Math.max(1,root.scrollHeight-Hh);let run=0;secs.forEach((s,k)=>{if(k<6){const a=rs[k].top,z=rs[k+1].top;if(a<=1)run=(k+Math.min(1,-a/(z-a)))/6}});if(scrollY>=span-2)run=1;
+ wire.style.setProperty('--run',run);links.forEach((a,k)=>{a.className=k<i?'done':k===i?'on':'';k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+ const top=secs[i].firstElementChild.getBoundingClientRect().top;fade=W<641?Math.max(.1,Math.min(1,(top-Hh*.1)/(Hh*.22))):1;
+ if(i!==now){now=i;form(i,.09)}wake()};
+
+let last=0;
+const tick=t=>{raf=0;const beat=Math.max(1,Math.min(5,Math.round((t-last)/16.7)));last=t;const wideL=W>=641,right=now%2===0,e=still?1:1-Math.pow(.93,beat),time=still?0:(t-t0)/1000,L=TILT[now];
+ const tsx=wideL?(W*(W<1001?.2:now?.235:.2))/(Hh/2):Math.min(W*.38,Hh*(now?.155:.125))/(Hh/2),ts=Math.min(tsx,.74),px=wideL?(right?1:-1)*(W<1001?.6:now?.5:.57):0,py=wideL?-.04:now?.53:.57;
+ sc+=(ts-sc)*e;ox+=(px-ox)*e;oy+=(py-oy)*e;
+ const goY=now===0?time*.22:L[1]+Math.sin(time*.5)*L[2]+(mouse[0]<5?mouse[0]*.12:0),goX=L[0]+Math.sin(time*.37)*.08;
+ let dy=goY-ry;if(Math.abs(dy)>Math.PI)dy=((dy+Math.PI)%TAU+TAU)%TAU-Math.PI;ry+=still?dy:dy*(1-Math.pow(.92,beat));rx+=(goX-rx)*e;heat*=.95;
+ for(const f of flow){const[n,s,u]=f,w=Math.abs(((u+time*.1)%1)*2-1);T[n*3]=s[0]*w;T[n*3+1]=s[1]*w;T[n*3+2]=s[2]*w}
+ for(let q=0;q<(still?1:beat);q++)for(let n=0,j=0;n<N;n++){const k=K[n];for(let c=0;c<3;c++,j++){if(still){P[j]=T[j];V[j]=0}else{V[j]=(V[j]+(T[j]-P[j])*k)*.84;P[j]+=V[j]+(heat>.02?(Math.random()-.5)*heat*.06:0)}}}
+ if(gl){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,P,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,hb);gl.bufferData(gl.ARRAY_BUFFER,H,gl.DYNAMIC_DRAW);
+  gl.uniform2f(U.r,rx,ry);gl.uniform2f(U.o,ox,oy);gl.uniform2f(U.m,...mouse);gl.uniform1f(U.s,sc);gl.uniform1f(U.a,W/Hh);gl.uniform1f(U.d,Math.min(devicePixelRatio||1,2)*(W<641?.95:1.15));gl.uniform3f(U.f,...col[1].map(v=>v/255));gl.uniform3f(U.g,...col[2].map(v=>v/255));gl.uniform1f(U.z,fade);gl.drawArrays(gl.POINTS,0,N)}
+ if(!still&&!document.hidden)raf=requestAnimationFrame(tick)};
+const wake=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+
+/* Titles arrive word by word, like generated text */
+document.querySelectorAll('h1,h2').forEach(h=>{const t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ')});
+const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('go')),{threshold:.3});
+document.querySelectorAll('h1,h2').forEach(h=>seen.observe(h));
+
+/* Project demos: each one also reshapes the swarm */
+const MS=[['Can we check in early today?','Draft ready','"We need that time to prepare the home between stays. We will message you here if it changes."','Note for the team: another guest checks out today.'],
+ ['The heater is broken. I want a refund.','Stopped. Needs a person','No draft. The agent does not answer refunds or repairs.','The team gets the message, the unit and the reason.'],
+ ['Could we get fresh towels?','Draft ready, task created','"Thanks for letting us know. I have passed this to the team."','A cleaning request joins the queue.']];
+const refresh=(i,k)=>{if(now===i)form(i,k)};
+const guest=i=>{S.msg=i;[...$('msgs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const m=MS[i];$('gout').innerHTML=`<b>${m[1]}</b><p>${m[2]}</p><p>${m[3]}</p>`;refresh(1,.06)};
+$('msgs').innerHTML=MS.map(m=>`<button type="button" class="chip">${m[0]}</button>`).join('');[...$('msgs').children].forEach((b,i)=>b.onclick=()=>guest(i));guest(1);
+const usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const report=()=>{S.wrong=$('wrong').checked;const v=S.wrong?WRONG:RIGHT;$('rows').innerHTML=v.map((n,i)=>{const ok=Math.abs(n-WANT[i])<=WANT[i]*.01;return`<tr><td>Brand ${'ABC'[i]}</td><td>${usd(n)}</td><td>${usd(WANT[i])}</td><td class="${ok?'':'bad'}">${ok?'OK':'Wrong'}</td></tr>`}).join('');
+ $('rsay').textContent=S.wrong?'The grand total has not changed at all. Only the check per brand catches it.':'Sample numbers. Every brand is within 1% of Seller Central.';refresh(2,.03)};$('wrong').onchange=report;report();
+const ppc=()=>{const s=S.spend=+$('spend').value;$('pv').textContent='$'+s;const used=s/900*100,left=(900-s)/(s/16),over=s>900,[h,p]=over?[`Over the limit by $${s-900}`,'Flagged at the top of the daily report.']:left<15?[`Runs dry in ${left<1?'under 1 day':left.toFixed(0)+(left.toFixed(0)==='1'?' day':' days')}`,'There are 15 days left in the month.']:['On pace','The budget lasts to the end of the month.'];
+ $('pout').innerHTML=`<b>${h}</b><p>${used.toFixed(0)}% of the budget used, 52% of the month gone. ${p}</p>`;refresh(3,0)};$('spend').oninput=ppc;ppc();
+const ship=()=>{S.recv=+$('recv').value;S.closed=$('closed').checked;const d=64-S.recv;$('sv').textContent=S.recv;$('sout').innerHTML=!S.closed?'<b>Still arriving</b><p>No alert yet. The gap only counts once the shipment is closed.</p>':d?`<b>${d} unit${d>1?'s':''} missing</b><p>This row goes on the team's follow-up list.</p>`:'<b>Complete</b><p>Nothing to do. The team never has to open this row.</p>';refresh(4,0)};$('recv').oninput=ship;$('closed').onchange=ship;ship();
+
+const label=()=>$('still').textContent=still?'Play motion':'Pause motion';$('still').onclick=()=>{still=!still;label();wake()};label();
+addEventListener('scroll',scan,{passive:true});addEventListener('resize',()=>{size();scan()});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse[0]=e.clientX/W*2-1;mouse[1]=1-e.clientY/Hh*2}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+size();scan();
+}
+</script>
+</body>
+</html>
